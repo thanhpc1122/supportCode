@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SmartPatch Studio
+GenericName=AI Code Context & Patch Studio
+Comment=Curate token-budgeted AI code context, review diffs, and travel across SHA-256 project milestones
+Exec=/usr/bin/smartpatch-gui %F
+Icon=smartpatch-studio
+Terminal=false
+Categories=Development;IDE;Utility;
+Keywords=ai;patch;diff;bundler;rust;code;
+StartupNotify=true
+StartupWMClass=smartpatch-gui

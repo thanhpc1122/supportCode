@@ -1,0 +1,7 @@
+{
+  "name": "smartpatch",
+  "version": "2.0.0",
+  "description": "SmartPatch Studio MCP plugin for zero-token-waste two-slot (Full + Outline) code bundling, Image-to-PDF visual bundling, automated persistent-Chrome Web AI execution, Secret Shield, and deterministic SHA-256 transactional patching.",
+  "mcpServers": "./mcp_config.json",
+  "skills": "./skills/"
+}

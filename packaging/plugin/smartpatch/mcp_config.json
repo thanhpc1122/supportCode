@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "smartpatch": {
+      "command": "smartpatch-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}

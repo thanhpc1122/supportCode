@@ -1,0 +1,10 @@
+{
+  "name": "smartpatch-web-bridge",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Persistent-profile Chrome Playwright bridge for SmartPatch MCP Web AI execution",
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

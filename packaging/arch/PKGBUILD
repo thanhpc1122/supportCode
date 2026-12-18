@@ -1,0 +1,63 @@
+pkgname=smartpatch-rs
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Cross-platform AI code context bundler & transactional smart patch studio (GUI + CLI)"
+arch=('x86_64')
+url="https://github.com/your-org/smartpatch-rs"
+license=('MIT')
+depends=(
+  'webkit2gtk-4.1'
+  'gtk3'
+  'libsoup3'
+  'librsvg'
+  'cairo'
+  'gdk-pixbuf2'
+  'dbus'
+  'hicolor-icon-theme'
+)
+optdepends=(
+  'wl-clipboard: native Wayland clipboard bridge for CLI automation'
+  'cliphist: Wayland clipboard history integration'
+  'xdg-desktop-portal: native Wayland file dialogs'
+  'zenity: fallback dialog provider'
+)
+makedepends=('rust' 'cargo' 'nodejs' 'pnpm' 'pkgconf')
+options=('!lto')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "${pkgname}-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  pnpm --dir apps/desktop/ui install --frozen-lockfile
+}
+
+build() {
+  cd "${pkgname}-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  pnpm --dir apps/desktop/ui build
+  cargo build --frozen --release -p smartpatch-cli -p smartpatch-gui
+}
+
+check() {
+  cd "${pkgname}-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen -p smartpatch-core -p smartpatch-cli
+}
+
+package() {
+  cd "${pkgname}-${pkgver}"
+  install -Dm755 target/release/smartpatch "${pkgdir}/usr/bin/smartpatch"
+  install -Dm755 target/release/smartpatch-gui "${pkgdir}/usr/bin/smartpatch-gui"
+  install -Dm644 packaging/arch/smartpatch-studio.desktop \
+    "${pkgdir}/usr/share/applications/smartpatch-studio.desktop"
+  if [ -f assets/app_icon.png ]; then
+    install -Dm644 assets/app_icon.png \
+      "${pkgdir}/usr/share/icons/hicolor/256x256/apps/smartpatch-studio.png"
+  fi
+  if [ -f LICENSE ]; then
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  fi
+}
